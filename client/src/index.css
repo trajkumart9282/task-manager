@@ -4,25 +4,40 @@ body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f8; color
 .center { text-align: center; margin-top: 40px; }
 .topbar { display: flex; justify-content: space-between; align-items: center; }
 .topbar span { margin-right: 10px; }
+
 input, select, textarea, button { padding: 9px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; font-family: inherit; }
-button { background: #2563eb; color: #fff; border: none; cursor: pointer; }
+input, select, textarea { background: #fff; color: #222; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #93c5fd; border-color: #2563eb; }
+button { background: #2563eb; color: #fff; border: none; cursor: pointer; transition: filter .15s; }
+button:hover:not(:disabled) { filter: brightness(1.1); }
 button:disabled { opacity: .6; cursor: not-allowed; }
 button.secondary { background: #6b7280; }
 button.danger { background: #dc2626; }
+
 .auth-card { max-width: 360px; margin: 80px auto; background: #fff; padding: 24px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
 .auth-card form, .task-form { display: flex; flex-direction: column; gap: 10px; }
 .task-form { background: #fff; padding: 16px; border-radius: 10px; margin: 16px 0; }
 .row { display: flex; gap: 10px; }
 .row > * { flex: 1; }
+
 .filters { display: flex; gap: 10px; margin-bottom: 12px; }
 .filters input { flex: 2; }
 .filters select { flex: 1; }
+
 .task-list { list-style: none; padding: 0; display: grid; gap: 10px; }
-.task { background: #fff; padding: 14px; border-radius: 10px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.task { background: #fff; padding: 14px; border-radius: 10px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.task strong { display: block; font-size: 16px; }
+.task small { display: block; margin-top: 4px; color: #666; }
+.task.done { opacity: .75; }
 .task.done strong { text-decoration: line-through; color: #888; }
 .task p { margin: 4px 0; color: #555; }
 .actions { display: flex; gap: 6px; align-items: flex-start; }
+
 .error { background: #fee2e2; color: #b91c1c; padding: 8px 12px; border-radius: 6px; }
 .overdue { color: #dc2626; font-weight: 600; }
 .muted { color: #777; }
-@media (max-width: 600px) { .filters, .row { flex-direction: column; } }
+
+@media (max-width: 600px) {
+  .filters, .row { flex-direction: column; }
+  .actions { flex-wrap: wrap; }
+}
