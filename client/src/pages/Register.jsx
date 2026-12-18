@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import AuthLayout from "../components/AuthLayout";
 
 export default function Register() {
   const { register } = useAuth();
@@ -19,23 +20,33 @@ export default function Register() {
       await register(form.name, form.email, form.password);
       navigate("/");
     } catch (err) {
-      setError(err.response?.data?.message || "Registration failed");
+      setError(err.response?.data?.message || "Registration failed. The server may be waking up, please try again.");
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <div className="auth-card">
-      <h2>Create account</h2>
+    <AuthLayout title="Create your account" subtitle="Start organizing your tasks in seconds">
       {error && <p className="error">{error}</p>}
       <form onSubmit={onSubmit}>
-        <input name="name" placeholder="Name" value={form.name} onChange={onChange} required />
-        <input name="email" type="email" placeholder="Email" value={form.email} onChange={onChange} required />
-        <input name="password" type="password" placeholder="Password (min 6)" value={form.password} onChange={onChange} required minLength={6} />
-        <button disabled={submitting}>{submitting ? "Creating..." : "Register"}</button>
+        <label>
+          Name
+          <input name="name" placeholder="Your name" value={form.name} onChange={onChange} required />
+        </label>
+        <label>
+          Email
+          <input name="email" type="email" placeholder="you@example.com" value={form.email} onChange={onChange} required />
+        </label>
+        <label>
+          Password
+          <input name="password" type="password" placeholder="At least 6 characters" value={form.password} onChange={onChange} required minLength={6} />
+        </label>
+        <button disabled={submitting}>{submitting ? "Creating account..." : "Create account"}</button>
       </form>
-      <p>Already have an account? <Link to="/login">Login</Link></p>
-    </div>
+      <p className="auth-switch">
+        Already have an account? <Link to="/login">Log in</Link>
+      </p>
+    </AuthLayout>
   );
 }

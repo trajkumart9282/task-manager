@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import AuthLayout from "../components/AuthLayout";
 
 export default function Login() {
   const { login } = useAuth();
@@ -19,22 +20,29 @@ export default function Login() {
       await login(form.email, form.password);
       navigate("/");
     } catch (err) {
-      setError(err.response?.data?.message || "Login failed");
+      setError(err.response?.data?.message || "Login failed. The server may be waking up, please try again.");
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <div className="auth-card">
-      <h2>Login</h2>
+    <AuthLayout title="Welcome back" subtitle="Log in to manage your tasks">
       {error && <p className="error">{error}</p>}
       <form onSubmit={onSubmit}>
-        <input name="email" type="email" placeholder="Email" value={form.email} onChange={onChange} required />
-        <input name="password" type="password" placeholder="Password" value={form.password} onChange={onChange} required />
-        <button disabled={submitting}>{submitting ? "Logging in..." : "Login"}</button>
+        <label>
+          Email
+          <input name="email" type="email" placeholder="you@example.com" value={form.email} onChange={onChange} required />
+        </label>
+        <label>
+          Password
+          <input name="password" type="password" placeholder="Your password" value={form.password} onChange={onChange} required />
+        </label>
+        <button disabled={submitting}>{submitting ? "Logging in..." : "Log in"}</button>
       </form>
-      <p>No account? <Link to="/register">Register</Link></p>
-    </div>
+      <p className="auth-switch">
+        Don't have an account? <Link to="/register">Create one</Link>
+      </p>
+    </AuthLayout>
   );
 }
